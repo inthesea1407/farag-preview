@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Factories Tour · Farag Group — design preview</title>
+<meta name="description" content="Inside the factories">
+<style>
+:root{--ink:#14213d;--paper:#fbf8f3;--sand:#ece3d4;--line:#ddd2bf;--accent:#b5651d;--green:#1f6f5c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:-.01em}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.previewbar{background:#f6d68a;color:#3a2a00;font-size:13.5px;padding:9px 0;text-align:center}
+.previewbar b{font-weight:700}
+header.site{position:sticky;top:0;z-index:30;background:rgba(251,248,243,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.nav{display:flex;align-items:center;gap:26px;padding:14px 0;flex-wrap:wrap}
+.brand{display:flex;flex-direction:column;line-height:1.1;margin-right:auto}
+.brand .name{font-family:Georgia,serif;font-size:24px;letter-spacing:.14em;font-weight:700}
+.brand .tag{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:#7a6a55;margin-top:3px}
+nav.links{display:flex;gap:20px;flex-wrap:wrap;font-size:15px}
+nav.links a{color:var(--ink);padding:4px 0;border-bottom:2px solid transparent}
+nav.links a:hover{color:var(--accent);text-decoration:none}
+nav.links a.on{border-color:var(--accent);color:var(--accent)}
+.hero{background:linear-gradient(160deg,#14213d 0%,#22314f 55%,#2c3f63 100%);color:#f7f2e8;padding:74px 0 66px}
+.hero .eyebrow{font-size:12.5px;letter-spacing:.26em;text-transform:uppercase;color:#d9c9a8;margin:0 0 16px}
+.hero h1{font-size:clamp(34px,5.2vw,58px);line-height:1.08;margin:0 0 18px;max-width:20ch}
+.hero p{font-size:18px;max-width:62ch;color:#e6ddcb;margin:0}
+.hero.small{padding:52px 0 46px}
+.hero.small h1{font-size:clamp(28px,3.6vw,42px)}
+.strip{display:flex;gap:44px;flex-wrap:wrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;margin:0}
+.strip div{font-size:14px;color:#6d5f4c;letter-spacing:.06em;text-transform:uppercase}
+.strip b{display:block;font-family:Georgia,serif;font-size:26px;color:var(--ink);letter-spacing:0;text-transform:none}
+main{padding:52px 0 20px}
+.prose{max-width:74ch}
+.prose p{margin:0 0 18px}
+.prose h2,.prose h3{margin:34px 0 12px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin:26px 0 34px}
+.gallery img{width:100%;height:210px;object-fit:cover;border-radius:14px;background:var(--sand);border:1px solid var(--line);display:block;transition:transform .25s ease}
+.gallery img:hover{transform:scale(1.02)}
+.gallery.wide img{height:260px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin:28px 0 34px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
+.card h3{margin:0 0 8px;font-size:20px}
+.card p{margin:0;color:#4a4438;font-size:15.5px}
+.btn{display:inline-block;background:var(--accent);color:#fff;padding:13px 22px;border-radius:999px;font-weight:600;font-size:15.5px}
+.btn:hover{text-decoration:none;background:#9d5517}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.note{background:#fff6e0;border:1px solid #ecd9a8;border-radius:12px;padding:14px 18px;font-size:14.5px;color:#5c4a1e;margin:24px 0}
+form.demo{display:grid;gap:12px;max-width:520px;margin:18px 0 6px}
+form.demo input,form.demo textarea,form.demo select{font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+form.demo textarea{min-height:110px}
+footer.site{background:#14213d;color:#cfc6b4;margin-top:56px;padding:46px 0 30px;font-size:15px}
+footer.site a{color:#e8cfa4}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
+footer.site h4{color:#fff;font-family:Georgia,serif;font-size:17px;margin:0 0 10px;letter-spacing:.04em}
+footer.site p{margin:0 0 6px}
+.copy{border-top:1px solid #2c3f63;margin-top:30px;padding-top:18px;font-size:13px;color:#8d97ab;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:760px){
+ .nav{gap:14px}.brand{width:100%}nav.links{font-size:14px;gap:14px}
+ .hero{padding:52px 0 44px}.gallery img{height:170px}.fgrid{grid-template-columns:1fr}
+ .strip{gap:26px}.strip b{font-size:22px}
+}
+</style>
+</head><body>
+<div class="previewbar"><b>Unofficial design preview</b> by InTheSea · not the official website · the original is <a href="https://alafarag.com/">alafarag.com</a></div>
+<header class="site"><div class="wrap nav">
+  <a class="brand" href="index.html"><span class="name">FARAG GROUP</span><span class="tag">Egyptian cotton · since 1943</span></a>
+  <nav class="links"><a href="index.html">Home</a><a href="about.html">About</a><a href="factories-tour.html" class="on">Factories</a><a href="shirts-trousers.html">Production</a><a href="fabrics.html">Fabrics</a><a href="certificates.html">Certificates</a><a href="i-customers.html">Customers</a><a href="health.html">Health & Safety</a><a href="contacts.html">Contact</a></nav>
+</div></header>
+
+<section class="hero small"><div class="wrap">
+  <p class="eyebrow">Farag Group</p>
+  <h1>Factories Tour</h1>
+  <p>Inside the factories.</p>
+</div></section>
+<main><div class="wrap">
+  <div class="prose"><p>The success behind our quick production and fast delivery is our composite unit.</p>
+<p>Farag group has production units of weaving sewing and piece dyeing unit. Which are proficient of producing multi orders, fast and good quality.</p>
+<h2>Weaving factory</h2>
+<div class="gallery "><img src="https://alafarag.com/images/pages/factory%20tour/8.jpg" alt="" loading="lazy"><img src="https://alafarag.com/images/pages/factory%20tour/9.jpg" alt="" loading="lazy"><img src="https://alafarag.com/images/pages/factory%20tour/10.jpg" alt="" loading="lazy"><img src="https://alafarag.com/images/pages/factory%20tour/11.jpg" alt="" loading="lazy"></div>
+<p>We have repair machines for all kinds of weaving. Along with, along with a joint venture with knitting fabric industrial unit and dye house.</p>
+<p>We have many inspection stations along the production line for examining fabric, to insure quality and accuracy of requirements.</p>
+<h2>Ready-made garment factory</h2>
+<p>Examining the fabric</p>
+<div class="gallery "><img src="https://alafarag.com/images/pages/factory%20tour/12.jpg" alt="" loading="lazy"></div>
+<p>We start by implementing the quality policy by examining the fabric before cutting, which is done by fabric inspection machines based on the 4 points system.</p>
+<p>Fabric cutting</p>
+<div class="gallery "><img src="https://alafarag.com/images/pages/factory%20tour/2-1.jpg" alt="" loading="lazy"><img src="https://alafarag.com/images/pages/factory%20tour/2-2.jpg" alt="" loading="lazy"></div>
+<p>The Cutting section is equipped with investronica pattern system and 3 cutting tables, Automatic spreading machine and band knives.</p>
+<p>In this section the fabrics are being cut, and then the pieces are marked with numbers for identification and sent to the sewing section.</p>
+<p>The production force of the cutting department achieves what the sewing section needs per day which is equivalent to the productive number of production lines.</p>
+<p>Stitching fabric</p>
+<div class="gallery "><img src="https://alafarag.com/images/pages/factory%20tour/3-1.jpg" alt="" loading="lazy"><img src="https://alafarag.com/images/pages/factory%20tour/3-2.jpg" alt="" loading="lazy"><img src="https://alafarag.com/images/pages/factory%20tour/3-3.jpg" alt="" loading="lazy"><img src="https://alafarag.com/images/pages/factory%20tour/3-4.jpg" alt="" loading="lazy"><img src="https://alafarag.com/images/pages/factory%20tour/3-5.jpg" alt="" loading="lazy"></div>
+<p>We have 400 machines for stitching which produce approximately 7000 piece per day. The lines are separated into small sections followed by supervisors to make sure that the production goes into a good rate and they also make a production report which should be submitted to the production manager.</p>
+<p>Laundry</p>
+<div class="gallery "><img src="https://alafarag.com/images/pages/factory%20tour/4-1.jpg" alt="" loading="lazy"><img src="https://alafarag.com/images/pages/factory%20tour/4-2.jpg" alt="" loading="lazy"><img src="https://alafarag.com/images/pages/factory%20tour/4-3.jpg" alt="" loading="lazy"><img src="https://alafarag.com/images/pages/factory%20tour/4-4.jpg" alt="" loading="lazy"><img src="https://alafarag.com/images/pages/factory%20tour/4-5.jpg" alt="" loading="lazy"></div>
+<p>Laundry is an important department to produce the inspired finish washes established by the customers, and thus farag has paid an attention to it by adding this facility to the company by equipping it with all sophisticated machinery of washing process and to maintain all stylistic and up-to-date finish requirement developer everywhere, In addition to running all sorts of dry process such as:</p>
+<p>• Hand sand</p>
+<p>• Sandblast</p>
+<p>• Whiskers</p>
+<p>• Chevrons</p>
+<p>• Grinding</p>
+<p>• Scratching</p>
+<p>• Resin</p>
+<p>Also we are capable to run all wet washes types such as:</p>
+<p>o Enzyme wash</p>
+<p>o Dark wash</p>
+<p>o Medium wash</p>
+<p>o Light wash</p>
+<p>o Softening</p>
+<p>o Rinse wash</p>
+<p>We have developers team who are capable to make up-to-date finishing techniques and are professionally technical in dry and wet process as well and they also can run and make ordinary, complicated and unique types of wash maintaining washing development and trends of fashion everywhere.</p>
+<p>The laundry daily production is up to 2 tons of washing treatments and 2000 pieces of dry process.</p>
+<p>Inspection</p>
+<div class="gallery "><img src="https://alafarag.com/images/pages/factory%20tour/5.jpg" alt="" loading="lazy"></div>
+<p>We have many inspection stations along production line to guarantee that the quality policy is implemented.</p>
+<p>The monitors in production line are responsible for ensuring that each worker is using the 0/7 process as well as making reports to the quality manager to ensure that the system is implemented.</p>
+<p>For further assurance we inspect 100% of the production before packing and finally all the garments should pass through the metal detector machine to ensure that each garment shipped is a metal free.</p></div>
+  <p style="margin:34px 0 10px"><a class="btn" href="contacts.html">Ask for a quote</a></p>
+</div></main>
+
+<footer class="site"><div class="wrap">
+  <div class="fgrid">
+    <div><h4>Farag Group</h4><p>Manufacturers and exporters of fabrics, home textiles and garments in Egypt since 1943.</p><p>Head office: Abo Bakr El Sadek st., building 3, Masr El Gdida, Cairo.</p></div>
+    <div><h4>Contact</h4><p>Tel: (+202) 2633 2233</p><p>Fax: (+202) 2241 8349</p><p><a href="contacts.html">All addresses</a></p></div>
+    <div><h4>Pages</h4><p><a href="factories-tour.html">Factories tour</a></p><p><a href="linens.html">Linens</a></p><p><a href="i-customers.html">Customers</a></p></div>
+  </div>
+  <div class="copy"><span>Unofficial design preview by InTheSea Web Studio. Content belongs to Farag Group.</span><span>Not affiliated with Farag Group.</span></div>
+</div></footer>
+</body></html>
